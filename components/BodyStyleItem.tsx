@@ -45,17 +45,17 @@ const BodyStyleItem = ({ className = "", item, isSelected = false, onClick }: Pr
       </div>
 
       {imageUrl ? (
-        <Image
-          alt={name}
-          priority
-          quality={99}
-          src={imageUrl}
-          height={50}
-          width={150}
-          className="object-contain"
-        />
+          <Image
+            alt={name}
+            priority
+            quality={99}
+            src={imageUrl}
+            height={35}
+            width={100}
+            className="object-contain max-w-full"
+          />
       ) : (
-        <div className="w-[160px] h-[62px] flex items-center justify-center bg-gray-200 rounded text-gray-500 text-xs">
+        <div className="w-[100px] h-[45px] flex items-center justify-center bg-gray-200 rounded text-gray-500 text-xs">
           {name}
         </div>
       )}

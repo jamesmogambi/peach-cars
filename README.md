@@ -2,6 +2,10 @@
 
 A modern, full-stack car dealership platform built with **Next.js 15**, **React 19**, **Clerk Authentication**, **Sanity CMS**, and **Tailwind CSS**. Features vehicle listings, wishlist, reservation system, blog, and service center management.
 
+## 📸 Screenshot
+
+![Peach Cars Screenshot](peach-car-screenshot-1.png)
+
 ## 🚀 Tech Stack
 
 | Category | Technology |

@@ -56,7 +56,7 @@ const SearchBodyStyleClient = ({ initialStyles }: Props) => {
             <BodyStyleItem
               item={item}
               key={item._id}
-              className="w-full sm:w-1/2 lg:w-1/5 p-4 text-center cursor-pointer"
+              className="w-[calc(50%-8px)] sm:w-[calc(50%-8px)] lg:w-1/5 p-4 text-center cursor-pointer"
               isSelected={selectedStyles.includes(item._id)}
               onClick={() => handleToggleStyle(item._id)}
             />

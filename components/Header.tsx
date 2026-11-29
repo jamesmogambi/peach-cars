@@ -138,18 +138,38 @@ const MobileNav = ({ user, isLoaded }: { user: any; isLoaded: boolean }) => {
   ];
 
   return (
-    <div className="flex lg:hidden items-center w-full justify-between">
+    <div className="flex lg:hidden items-center justify-between w-full px-4 py-3">
+      <Link href="/" className="flex-shrink-0">
+        <Image
+          alt="Peach Cars"
+          priority
+          quality={99}
+          height={160}
+          width={240}
+          src="/images/logos/peach-cars-logo-transparent.svg"
+          className="h-auto w-auto max-w-[120px]"
+        />
+      </Link>
+
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger className="text-primary">
           <Menu className="h-6 w-6" />
         </SheetTrigger>
-        <SheetContent side="left" className="w-[300px] border-none px-0">
-          <SheetHeader className="px-6 py-5 border-b">
-            <SheetTitle className="text-left uppercase text-lg font-bold text-[#111]">
-              Menu
-            </SheetTitle>
-          </SheetHeader>
-          <ScrollArea className="h-[calc(100vh-80px)]">
+          <SheetContent side="left" className="w-[300px] border-none px-0">
+            <SheetHeader className="px-6 py-5 border-b">
+              <SheetTitle className="text-left uppercase text-lg font-bold text-[#111]">
+                Menu
+              </SheetTitle>
+            </SheetHeader>
+            <div className="px-6 py-4 border-b bg-neutral-50">
+              <div className="flex items-center gap-2">
+                <Clock className="text-primary h-4 w-4 shrink-0" />
+                <p className="text-sm font-semibold text-neutral-800">
+                  Office Hours : 8 am - 5 pm Daily
+                </p>
+              </div>
+            </div>
+            <ScrollArea className="h-[calc(100vh-80px)]">
             <ul className="py-2">
               {navLinks.map((link) => (
                 <li
@@ -284,26 +304,6 @@ const MobileNav = ({ user, isLoaded }: { user: any; isLoaded: boolean }) => {
           </ScrollArea>
         </SheetContent>
       </Sheet>
-
-      <Link href="/" className="flex-shrink-0">
-        <Image
-          alt="Peach Cars"
-          priority
-          quality={99}
-          height={160}
-          width={240}
-          src="/images/logos/peach-cars-logo-transparent.svg"
-          className="h-auto w-auto"
-        />
-      </Link>
-
-      <Link
-        href="/cars-for-sale-in-kenya"
-        className="text-primary"
-        aria-label="Search cars"
-      >
-        <Search className="h-5 w-5" />
-      </Link>
     </div>
   );
 };
@@ -358,7 +358,7 @@ const Header = () => {
   return (
     <div className="shadow-md bg-white">
       <div className="pt-5 pb-3 px-4 md:px-0 w-full lg:max-w-6xl mx-auto">
-        {/* layer 1 — contact bar */}
+        {/* layer 1 — contact bar (desktop only) */}
         <div className="hidden lg:flex justify-between items-center">
           {/* left - contact info */}
           <div className="flex items-center gap-7">
@@ -371,7 +371,7 @@ const Header = () => {
             <div className="flex items-center gap-2">
               <Phone className="text-primary h-4 w-4 shrink-0" />
               <Link
-                href="tel:0746962447"
+                href="tel:0743129621"
                 className="text-[13px] text-neutral-600 hover:text-primary transition-colors "
               >
                 0743129621
@@ -516,141 +516,7 @@ const Header = () => {
           </div>
         </div>
 
-        {/* Mobile contact bar */}
-        <div className="lg:hidden">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full sm:w-auto">
-            <div className="flex items-center gap-2">
-              <Clock className="text-primary h-4 w-4 shrink-0" />
-              <p className="text-[13px] text-neutral-500 hidden sm:block">
-                Office Hours : 8 am - 5 pm Daily
-              </p>
-              <p className="text-[13px] text-neutral-500 sm:hidden">
-                8am-5pm Daily
-              </p>
-            </div>
-            <div className="hidden sm:flex items-center gap-2">
-              <Phone className="text-primary h-4 w-4 shrink-0" />
-              <Link
-                href="tel:0746962447"
-                className="text-[13px] text-neutral-600 hover:text-primary transition-colors "
-              >
-                0743129621
-              </Link>
-            </div>
-          </div>
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 w-full sm:w-auto mt-3">
-            <div className="hidden sm:flex gap-2 items-center">
-              <Mail className="text-primary h-4 w-4 shrink-0" />
-              <Link
-                href="mailto:info@peachcars.co.ke"
-                className="text-[13px] text-neutral-600 hover:text-primary transition-colors   "
-              >
-                info@peachcars.co.ke
-              </Link>
-            </div>
-            <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-              {user ? (
-                <DropdownMenu>
-                  <DropdownMenuTrigger className="flex items-center gap-2 cursor-pointer text-[13px] text-neutral-600 hover:text-primary transition-colors">
-                    <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white text-sm font-semibold">
-                      {user.firstName?.[0] ||
-                        user.emailAddresses?.[0]?.emailAddress?.[0] ||
-                        "U"}
-                    </div>
-                    <span className="hidden sm:block">
-                      {user.firstName} {user.lastName}
-                    </span>
-                    <ChevronDown className="h-4 w-4" />
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-56">
-                    <div className="px-4 py-2 border-b">
-                      <p className="text-sm font-semibold">
-                        {user.firstName} {user.lastName}
-                      </p>
-                      <p className="text-xs text-neutral-500">
-                        {user.emailAddresses?.[0]?.emailAddress}
-                      </p>
-                    </div>
-                    <DropdownMenuItem asChild>
-                      <Link
-                        href="/dashboard"
-                        className="flex items-center gap-2 text-sm"
-                      >
-                        <User className="h-4 w-4" />
-                        Profile
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link
-                        href="/reserved-cars"
-                        className="flex items-center gap-2 text-sm"
-                      >
-                        <Car className="h-4 w-4" />
-                        Reserved Cars
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link
-                        href="/wishlist"
-                        className="flex items-center gap-2 text-sm"
-                      >
-                        <Heart
-                          className="h-4 w-4"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth={1.5}
-                        />
-                        Wishlist
-                        {wishlistCount > 0 && (
-                          <span className="bg-primary text-white text-[10px] font-semibold w-5 h-5 rounded-full flex items-center justify-center">
-                            {wishlistCount > 9 ? "9+" : wishlistCount}
-                          </span>
-                        )}
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      onClick={handleLogout}
-                      className="cursor-pointer text-red-600 flex items-center gap-2 text-sm"
-                    >
-                      <LogOut className="h-4 w-4" />
-                      Logout
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              ) : (
-                <>
-                  <Link
-                    href="/login"
-                    className="lg:hidden text-neutral-600 hover:text-primary transition-colors"
-                    aria-label="Login"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      className="h-5 w-5"
-                    >
-                      <path
-                        fillRule="evenodd"
-                        d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z"
-                        clipRule="evenodd"
-                      />
-                    </svg>
-                  </Link>
-                  <Link
-                    href="/login"
-                    className="hidden lg:block text-neutral-600 hover:text-primary transition-colors"
-                  >
-                    Login/Register
-                  </Link>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
-
-        {/* layer 2 — main nav */}
+        {/* layer 2 — main nav (desktop only) */}
         <div className="hidden lg:flex justify-between items-center ">
           {/* menu */}
           <nav className="flex items-center text-[14px] text-[#323232] flex-1 flex-nowrap overflow-hidden">
@@ -733,28 +599,8 @@ const Header = () => {
           </div>
         </div>
 
-        {/* Mobile action buttons */}
-        <div className="lg:hidden mt-4 flex flex-col gap-2">
-          <ButtonLink
-            text="trade in"
-            href="/trade-in"
-            className="py-4 w-full"
-          />
-          <ButtonLink
-            text="financing"
-            href="/financing"
-            className="bg-black hover:bg-neutral-800 py-4 w-full"
-          />
-          <ButtonLink
-            text="service center"
-            href="/service-centers"
-            className="py-4 w-full text-center"
-          />
-        </div>
-
-        <div>
-          <MobileNav user={user} isLoaded={isLoaded} />
-        </div>
+        {/* Mobile header: opening hours + logo + menu icon (opens sheet with nav links) */}
+        <MobileNav user={user} isLoaded={isLoaded} />
       </div>
     </div>
   );
