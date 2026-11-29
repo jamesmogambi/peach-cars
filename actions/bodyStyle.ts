@@ -1,6 +1,7 @@
 "use server";
 
 import { sanityClient } from "@/lib/sanity";
+import { withTimeout } from "@/lib/timeout";
 
 // Local fallback images for common body styles
 const BODY_STYLE_IMAGES: Record<string, string> = {
@@ -34,10 +35,11 @@ export const getAllBodyStyles = async () => {
       image { asset->{_id, url} }
     }`;
     
-    const bodyStyles = await Promise.race([
+    const bodyStyles = await withTimeout(
       sanityClient.fetch(query),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 8000))
-    ]);
+      5000,
+      FALLBACK_BODY_STYLES
+    );
     
     console.log("Fetched body styles from Sanity:", bodyStyles?.length);
     

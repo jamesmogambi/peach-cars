@@ -1,6 +1,7 @@
 "use server";
 
 import { sanityClient } from "@/lib/sanity";
+import { withTimeout } from "@/lib/timeout";
 
 const FALLBACK_BRANDS = [
   { _id: "1", name: "Toyota", slug: { current: "toyota" }, logo: null, models: [] },
@@ -23,11 +24,11 @@ const getBrands = async () => {
       models
     }`;
     
-    // Simple fetch with longer timeout
-    const brands = await Promise.race([
+    const brands = await withTimeout(
       sanityClient.fetch(query),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 8000))
-    ]);
+      5000,
+      FALLBACK_BRANDS
+    );
     
     console.log("Fetched brands from Sanity:", brands?.length);
     return brands || FALLBACK_BRANDS;

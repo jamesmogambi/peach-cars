@@ -58,7 +58,7 @@ export async function getServiceCenter() {
 
     const service = await Promise.race([
       sanityClient.fetch(query),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 15000)),
+      new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 5000)),
     ]);
 
     console.log("Fetched service center from Sanity:", service ? "found" : "not found");

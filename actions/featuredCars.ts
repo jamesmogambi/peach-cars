@@ -1,6 +1,9 @@
 "use server";
 
 import { sanityClient } from "@/lib/sanity";
+import { withTimeout } from "@/lib/timeout";
+
+const FALLBACK_FEATURED_CARS: any[] = [];
 
 export const getFeaturedCars = async (limit: number = 8) => {
   try {
@@ -20,11 +23,11 @@ export const getFeaturedCars = async (limit: number = 8) => {
       bodyStyle->{_id, name, slug}
     }`;
     
-    // Longer timeout
-    const cars = await Promise.race([
+    const cars = await withTimeout(
       sanityClient.fetch(query),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 15000))
-    ]);
+      5000,
+      FALLBACK_FEATURED_CARS
+    );
     
     console.log("Fetched featured cars from Sanity:", cars?.length);
     if (cars && cars.length > 0) {
@@ -33,6 +36,6 @@ export const getFeaturedCars = async (limit: number = 8) => {
     return cars || [];
   } catch (error) {
     console.error("Error fetching featured cars from Sanity:", error);
-    return [];
+    return FALLBACK_FEATURED_CARS;
   }
 };

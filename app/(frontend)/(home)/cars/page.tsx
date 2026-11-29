@@ -4,6 +4,8 @@ import Link from "next/link";
 import LayoutHeader from "@/components/LayoutHeader";
 import RenderCars from "@/components/FeaturedCars/RenderCars";
 import { getAllCars } from "@/actions/cars";
+import getBrands from "@/actions/brand";
+import BrandFilterClient from "@/components/BrandFilterClient";
 
 export const dynamic = 'force-dynamic';
 
@@ -22,8 +24,11 @@ const page = async ({ searchParams }: Props) => {
   const brand = params.brand as string || "";
   const search = params.search as string || "";
   
-  // Get all cars with optional brand filter and search
-  const cars = await getAllCars({ brand, filter, limit: 50, search });
+  // Fetch brands and cars in parallel
+  const [brands, cars] = await Promise.all([
+    getBrands(),
+    getAllCars({ brand, filter, limit: 50, search })
+  ]);
 
   return (
     <div className="min-h-screen py-8">
@@ -66,33 +71,13 @@ const page = async ({ searchParams }: Props) => {
             ))}
           </div>
 
-          {/* Brand Filter */}
-          <div className="flex flex-wrap gap-2 mb-6">
-            <span className="px-4 py-2 text-sm text-neutral-600">Brand:</span>
-            <Link
-              href={`/cars${filter !== "all" ? `?filter=${filter}` : ""}${search ? `${filter !== "all" ? "&" : "?"}search=${encodeURIComponent(search)}` : ""}`}
-              className={`px-4 py-2 rounded-full text-sm uppercase transition-colors ${
-                !brand ? "bg-primary text-white" : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
-              }`}
-            >
-              All Brands
-            </Link>
-            {[
-              "Toyota", "Honda", "Nissan", "Mazda", "Subaru", 
-              "Mitsubishi", "Suzuki", "Isuzu", "Mercedes Benz", 
-              "BMW", "Audi", "Volkswagen", "Hyundai", "Kia"
-            ].map((b) => (
-              <Link
-                key={b}
-                href={`/cars?brand=${b.toLowerCase().replace(" ", "-")}&filter=${filter}${search ? `&search=${encodeURIComponent(search)}` : ""}`}
-                className={`px-4 py-2 rounded-full text-sm uppercase transition-colors ${
-                  brand === b.toLowerCase().replace(" ", "-") ? "bg-primary text-white" : "bg-neutral-100 text-neutral-700 hover:bg-neutral-200"
-                }`}
-              >
-                {b}
-              </Link>
-            ))}
-          </div>
+          {/* Dynamic Brand Filter */}
+          <BrandFilterClient
+            initialBrands={brands}
+            currentBrand={brand}
+            currentFilter={filter}
+            currentSearch={search}
+          />
         </div>
 
         {/* Results */}

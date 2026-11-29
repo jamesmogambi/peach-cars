@@ -1,6 +1,7 @@
 "use server";
 
 import { payload } from "@/lib/payload";
+import { withTimeout } from "@/lib/timeout";
 
 const defaultContact = {
   title: "Get In Touch With Us",
@@ -12,9 +13,13 @@ const defaultContact = {
 
 export async function getContact() {
   try {
-    const res = await payload.find({
-      collection: "contact", // Collection name
-    });
+    const res = await withTimeout(
+      payload.find({
+        collection: "contact", // Collection name
+      }),
+      3000,
+      { docs: [], totalDocs: 0, totalPages: 0 }
+    );
 
     return res.docs[0] ?? defaultContact; // Return the first document if found, otherwise default details
   } catch (error) {

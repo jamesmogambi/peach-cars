@@ -22,7 +22,7 @@ export const getCarBySlug = async (slug: string) => {
     
     const car = await Promise.race([
       sanityClient.fetch(query, { slug }),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 15000))
+      new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 5000))
     ]);
     
     console.log("Fetched car from Sanity:", car?.title);
@@ -53,7 +53,7 @@ export const getSimilarCars = async (brandName: string, fuel: string, currentId:
     
     const cars = await Promise.race([
       sanityClient.fetch(query, { brandName, fuel, currentId }),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 15000))
+      new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 5000))
     ]);
     
     console.log("Fetched similar cars from Sanity:", cars?.length);

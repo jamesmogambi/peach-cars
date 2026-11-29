@@ -1,6 +1,7 @@
 "use server";
 
 import { payload } from "@/lib/payload";
+import { withTimeout } from "@/lib/timeout";
 
 const defaultAboutUs = {
   "about-us":
@@ -33,10 +34,14 @@ const defaultAboutUs = {
 
 export async function getAboutUs() {
   try {
-    const res = await payload.find({
-      collection: "about-us", // Collection name
-      //   limit: 1, // Assuming there's only one document
-    });
+    const res = await withTimeout(
+      payload.find({
+        collection: "about-us", // Collection name
+        //   limit: 1, // Assuming there's only one document
+      }),
+      3000,
+      { docs: [], totalDocs: 0, totalPages: 0 }
+    );
 
     console.log("res", res);
     return res.docs[0] ?? defaultAboutUs; // Return the first document if found, otherwise default content

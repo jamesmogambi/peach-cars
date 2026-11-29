@@ -63,7 +63,7 @@ export const getAllCars = async (options: {
         bodyStyle: bodyStyle?.toLowerCase(),
         search: search ? `*${search}*` : undefined 
       }),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 15000))
+      new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 5000))
     ]);
     
     return cars || [];

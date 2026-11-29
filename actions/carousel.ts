@@ -1,6 +1,7 @@
 "use server";
 
 import { payload } from "@/lib/payload";
+import { withTimeout } from "@/lib/timeout";
 
 const FALLBACK_CAROUSELS = [
   {
@@ -35,9 +36,13 @@ const FALLBACK_CAROUSELS = [
 
 export async function fetchCarousels() {
   try {
-    const carousels = await payload.find({
-      collection: "carousel",
-    });
+    const carousels = await withTimeout(
+      payload.find({
+        collection: "carousel",
+      }),
+      3000,
+      { docs: [], totalDocs: 0, totalPages: 0 }
+    );
 
     const docs = carousels?.docs;
     if (docs && docs.length > 0) {

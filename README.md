@@ -220,6 +220,27 @@ npm start
 - `MyButton` - primary action wrapper (primary bg, white text)
 - `ButtonLink` - link-styled button with `asChild`
 
+## 🔧 Bulk Data Operations
+
+### Car Price Bulk Update (Sanity CMS)
+
+**Scripts**:
+- `scripts/export-cars-csv.ts` — Export all cars to CSV for spreadsheet editing
+- `scripts/update-car-prices.ts` — Bulk update prices from CSV
+
+**Workflow**:
+1. **Export**: `npx tsx scripts/export-cars-csv.ts` → generates `cars-export.csv`
+2. **Edit**: Open CSV in spreadsheet, update `Price (KES)` column
+3. **Save as**: `updated-cars-prices-export.csv` (keep `ID` and `Price (KES)` columns)
+4. **Update**: `npx tsx scripts/update-car-prices.ts` (requires Editor token in `.env.development`)
+
+**Requirements**:
+- `SANITY_API_TOKEN` with **Editor** permissions (Sanity Manage → API → Tokens)
+- `dotenv` package (`npm install dotenv`)
+- CSV must have `ID` and `Price (KES)` columns
+
+**Recent Update**: 2026-11-29 — 23 cars updated with new pricing
+
 ## 📦 Deployment
 
 ### Vercel (Recommended)
