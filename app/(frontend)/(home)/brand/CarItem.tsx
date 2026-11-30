@@ -85,6 +85,7 @@ const CarItem = ({ className, car }: Prop) => {
             <Image
               className="object-cover w-full h-full"
               alt={title}
+              title={title}
               src={imageUrl}
               priority
               quality={99}

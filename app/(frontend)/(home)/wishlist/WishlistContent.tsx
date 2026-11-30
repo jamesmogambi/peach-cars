@@ -41,7 +41,7 @@ const WishlistContent = () => {
               {(Array.isArray(car.images) ? car.images[0]?.asset?.url : car.images?.asset?.url) ? (
                 <Image
                   className="object-cover w-full h-full"
-                  alt={car.title}
+                  alt={car.title} title={car.title}
                   src={Array.isArray(car.images) ? car.images[0]?.asset?.url : car.images?.asset?.url}
                   quality={99}
                   width={400}

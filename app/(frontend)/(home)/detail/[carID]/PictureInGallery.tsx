@@ -28,6 +28,7 @@ const PictureInGallery = ({
               {img.asset?.url && (
                 <Image
                   alt={title}
+                  title={title}
                   src={img.asset.url}
                   fill
                   className="object-cover"

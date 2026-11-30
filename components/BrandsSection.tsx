@@ -34,7 +34,7 @@ const BrandsSection = async () => {
                 <div className="rounded-lg p-6 hover:shadow-lg transition aspect-square flex items-center justify-center bg-white w-[150px]">
                   {logoUrl ? (
                     <Image
-                      alt={brand.name}
+                      alt={brand.name} title={brand.name}
                       src={logoUrl}
                       width={140}
                       height={140}

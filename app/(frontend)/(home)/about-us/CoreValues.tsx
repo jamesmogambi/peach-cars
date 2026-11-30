@@ -21,7 +21,7 @@ const CoreValues = ({ values }: Prop) => {
           <div key={item.id} className="flex flex-col items-center gap-4">
             <div className="h-[100px] w-[90px] relative">
               <Image
-                alt={item.name}
+                alt={item.name} title={item.name}
                 src={item.icon.url}
                 fill
                 priority

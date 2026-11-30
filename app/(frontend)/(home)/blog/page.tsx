@@ -89,7 +89,7 @@ const page = () => {
               <div className="relative w-full h-48">
                 <Image
                   src={post.image}
-                  alt={post.title}
+                  alt={post.title} title={post.title}
                   fill
                   className="object-cover"
                   quality={90}

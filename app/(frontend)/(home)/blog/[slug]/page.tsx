@@ -140,7 +140,7 @@ const page = async ({ params }: Props) => {
         <div className="relative w-full h-[300px] md:h-[400px] mb-8 rounded-xl overflow-hidden">
           <Image
             src={post.image}
-            alt={post.title}
+            alt={post.title} title={post.title}
             fill
             className="object-cover"
             quality={95}

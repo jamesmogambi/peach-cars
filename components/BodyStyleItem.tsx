@@ -46,7 +46,7 @@ const BodyStyleItem = ({ className = "", item, isSelected = false, onClick }: Pr
 
       {imageUrl ? (
           <Image
-            alt={name}
+            alt={name} title={name}
             priority
             quality={99}
             src={imageUrl}

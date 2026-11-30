@@ -10,7 +10,29 @@ import OurServices from "./OurServices";
 import TailoredServices from "./TailoredServices";
 
 export const metadata: Metadata = {
-  title: "About Us ",
+  title: "About Us | Peach Cars",
+  description:
+    "Learn about Peach Cars — Kenya's trusted marketplace for new and clean second-hand cars, our mission, values, and services.",
+  keywords: ["about Peach Cars", "Peach Cars Kenya", "car dealership Kenya", "Peach Cars mission"],
+  alternates: { canonical: "/about-us" },
+  robots: { index: true, follow: true },
+  authors: [{ name: "Peach Cars" }],
+  creator: "Peach Cars",
+  publisher: "Peach Cars",
+  openGraph: {
+    title: "About Us | Peach Cars",
+    description:
+      "Learn about Peach Cars — Kenya's trusted marketplace for new and clean second-hand cars, our mission, values, and services.",
+    url: "/about-us",
+    siteName: "Peach Cars",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "About Us | Peach Cars",
+    description:
+      "Learn about Peach Cars — Kenya's trusted marketplace for new and clean second-hand cars, our mission, values, and services.",
+  },
 };
 const page = async () => {
   const res: any = await getAboutUs();

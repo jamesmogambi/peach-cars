@@ -16,6 +16,24 @@ type Props = {
 export const metadata: Metadata = {
   title: "All Cars for Sale in Kenya | Peach Cars",
   description: "Browse all cars for sale in Kenya. Filter by brand, status, and more at Peach Cars.",
+  keywords: ["cars for sale Kenya", "used cars Kenya", "buy car Kenya", "Peach Cars", "second hand cars"],
+  alternates: { canonical: "/cars" },
+  robots: { index: true, follow: true },
+  authors: [{ name: "Peach Cars" }],
+  creator: "Peach Cars",
+  publisher: "Peach Cars",
+  openGraph: {
+    title: "All Cars for Sale in Kenya | Peach Cars",
+    description: "Browse all cars for sale in Kenya. Filter by brand, status, and more at Peach Cars.",
+    url: "/cars",
+    siteName: "Peach Cars",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "All Cars for Sale in Kenya | Peach Cars",
+    description: "Browse all cars for sale in Kenya. Filter by brand, status, and more at Peach Cars.",
+  },
 };
 
 const page = async ({ searchParams }: Props) => {

@@ -15,7 +15,7 @@ const SocialLinks = () => {
             className="flex justify-center items-center"
           >
             <Image
-              alt={"facebook"}
+              alt={"facebook"} title={"facebook"}
               src={"/images/facebook.png"}
               height={18}
               width={13}
@@ -32,7 +32,7 @@ const SocialLinks = () => {
             className="flex justify-center items-center"
           >
             <Image
-              alt={"twitter"}
+              alt={"twitter"} title={"twitter"}
               src={"/images/twitter.png"}
               height={27}
               width={20}
@@ -49,7 +49,7 @@ const SocialLinks = () => {
             className="flex justify-center items-center"
           >
             <Image
-              alt={"instagram"}
+              alt={"instagram"} title={"instagram"}
               src={"/images/instagram.png"}
               height={15}
               width={15}
@@ -67,7 +67,7 @@ const SocialLinks = () => {
             className="flex justify-center items-center"
           >
             <Image
-              alt={"youtube"}
+              alt={"youtube"} title={"youtube"}
               src={"/images/youtube.png"}
               height={20}
               width={20}
@@ -80,7 +80,7 @@ const SocialLinks = () => {
           <li key={social.name} className="border-b border-slate-300 py-3">
             <Link href={social.href} target="_blank" rel="noopener noreferrer">
               <Image
-                alt={social.name}
+                alt={social.name} title={social.name}
                 src={social.imgPath}
                 height={25}
                 width={25}

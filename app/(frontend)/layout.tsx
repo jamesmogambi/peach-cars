@@ -27,8 +27,13 @@ const paytone = Paytone_One({
   subsets: ["latin"],
 });
 export const metadata: Metadata = {
-  title: "Peach Cars ",
-  description: "Dealers in New and Clean second hand motor vehicles",
+  title: "Peach Cars | Buy & Sell Cars in Kenya",
+  description: "Peach Cars is Kenya's trusted marketplace for new and clean second-hand cars. Browse verified listings, finance options, and trade-in valuations.",
+  keywords: ["Peach Cars", "buy cars Kenya", "sell cars Kenya", "used cars Kenya"],
+  robots: { index: true, follow: true },
+  authors: [{ name: "Peach Cars" }],
+  creator: "Peach Cars",
+  publisher: "Peach Cars",
   icons: {
     icon: "/images/logos/peach-cars-icon-512.png",
     shortcut: "/favicon.ico",
