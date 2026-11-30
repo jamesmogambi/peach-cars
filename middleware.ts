@@ -11,6 +11,7 @@ const isPublicRoute = createRouteMatcher([
   "/trade-in",
   "/contact-us",
   "/about-us",
+  "/seo-cleanup",
   "/blog(.*)",
   "/service-centers",
   "/wishlist",
