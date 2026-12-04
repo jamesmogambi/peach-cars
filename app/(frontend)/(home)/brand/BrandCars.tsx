@@ -10,7 +10,7 @@ const BrandCars = ({ cars }: any) => {
         <div>
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 justify-center items-center gap-7 ">
             {cars.map((car: any) => (
-              <CarItem key={car.id} car={car} />
+              <CarItem key={car._id} car={car} />
             ))}
           </div>
 

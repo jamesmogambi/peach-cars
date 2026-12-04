@@ -57,14 +57,11 @@ export const getAllCars = async (options: {
       shippingStatus
     }`;
     
-    const cars = await Promise.race([
-      sanityClient.fetch(query, { 
-        brand: sanityBrand?.toLowerCase(), 
-        bodyStyle: bodyStyle?.toLowerCase(),
-        search: search ? `*${search}*` : undefined 
-      }),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 5000))
-    ]);
+    const cars = await sanityClient.fetch(query, { 
+      brand: sanityBrand?.toLowerCase(), 
+      bodyStyle: bodyStyle?.toLowerCase(),
+      search: search ? `*${search}*` : undefined 
+    });
     
     return cars || [];
   } catch (error) {
