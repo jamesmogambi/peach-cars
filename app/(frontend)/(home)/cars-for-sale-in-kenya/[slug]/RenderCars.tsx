@@ -40,7 +40,7 @@ const RenderCars = ({ brand }: { brand: string }) => {
     <div className="max-w-6xl mx-auto p-4">
       <div className="w-full grid grid-cols-1 md:grid-cols-4 gap-6">
         {cars.map((car) => (
-          <CarItem car={car} key={car.id} className="w-full" />
+          <CarItem car={car} key={car._id} className="w-full" />
         ))}
       </div>
 

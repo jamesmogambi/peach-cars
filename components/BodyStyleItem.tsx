@@ -6,44 +6,59 @@ import Image from "next/image";
 interface Prop {
   className?: string;
   item: {
-    id: string;
-    style: string;
-    logo: any; // This is the ID of the uploaded media file
-    createdAt: string;
-    updatedAt: string;
+    _id: string;
+    name: string;
+    slug?: { current: string };
+    image?: { asset?: { url: string } };
   };
+  isSelected?: boolean;
+  onClick?: () => void;
 }
-const BodyStyleItem = ({ className = "", item }: Prop) => {
-  const { id, style, createdAt, logo } = item;
+const BodyStyleItem = ({ className = "", item, isSelected = false, onClick }: Prop) => {
+  const { _id, name, image } = item;
+  const imageUrl = image?.asset?.url;
 
   return (
     <div
       className={cn(
-        "flex flex-col w-full gap-4 py-6 md:pb-12 items-center",
-        className
+        "flex flex-col w-full gap-4 py-6 md:pb-12 items-center cursor-pointer transition-all duration-200",
+        isSelected ? "scale-105" : "",
+        className,
       )}
+      onClick={onClick}
     >
-      <div className="flex flex-wrap lg:flex-nowrap justify-center items-center  space-x-2">
+      <div className="flex flex-wrap lg:flex-nowrap justify-center items-center space-x-2">
         <Checkbox
-          className="bg-white h-5 w-5 data-[state=checked]:bg-primary "
-          id={style}
+          className={cn(
+            "bg-white h-5 w-5 data-[state=checked]:bg-primary transition-colors",
+            isSelected && "data-[state=checked]:bg-primary"
+          )}
+          id={_id}
+          checked={isSelected}
         />
         <label
-          htmlFor={style}
-          className="uppercase overflow-clip text-nowrap  tracking-wide text-[12px] font-semibold"
+          htmlFor={_id}
+          className="uppercase overflow-clip text-nowrap tracking-wide text-[12px] font-semibold"
         >
-          {style}
+          {name}
         </label>
       </div>
 
-      <Image
-        alt={style}
-        priority
-        quality={99}
-        src={logo.url}
-        height={62}
-        width={160}
-      />
+      {imageUrl ? (
+          <Image
+            alt={name} title={name}
+            priority
+            quality={99}
+            src={imageUrl}
+            height={35}
+            width={100}
+            className="object-contain max-w-full"
+          />
+      ) : (
+        <div className="w-[100px] h-[45px] flex items-center justify-center bg-gray-200 rounded text-gray-500 text-xs">
+          {name}
+        </div>
+      )}
     </div>
   );
 };

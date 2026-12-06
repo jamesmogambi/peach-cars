@@ -5,8 +5,9 @@ import React from "react";
 interface Prop {
   slug: string;
   className?: string;
+  showTitle?: boolean;
 }
-const LayoutHeader = ({ slug, className }: Prop) => {
+const LayoutHeader = ({ slug, className, showTitle = true }: Prop) => {
   const title = formatText(slug);
   return (
     <div className={cn(className)}>
@@ -20,7 +21,9 @@ const LayoutHeader = ({ slug, className }: Prop) => {
             {title}
           </Link>
         </div>
-        <h2 className="uppercase mt-3 font-semibold text-[35.2px]">{title}</h2>
+        {showTitle && (
+          <h2 className="uppercase mt-3 font-semibold text-[35.2px]">{title}</h2>
+        )}
       </div>
     </div>
   );

@@ -22,25 +22,34 @@ const BrandsSection = async () => {
       </div>
 
       {/* // loop brands */}
-      <div className="grid grid-cols-3 md:grid-cols-6 lg:grid-cols-8 justify-center items-center ">
+      <div className="flex flex-wrap justify-center  gap-8">
         {brands.length > 0 ? (
-          brands.map((brand: any) => (
-            <Link key={brand.brand} href={`/brand/${brand.brand}`}>
-              <div
-                key={brand.id}
-                className=" rounded-lg mx-[12px] my-[15px] p-4  hover:shadow-lg transition"
+          brands.map((brand: any) => {
+            const logoUrl = brand.logo?.asset?.url;
+            return (
+              <Link
+                key={brand._id}
+                href={`/brand/${brand.slug?.current || brand.name}`}
               >
-                <Image
-                  alt={brand.brand}
-                  src={brand.logo?.url}
-                  height={109}
-                  width={82}
-                  quality={98}
-                  priority
-                />
-              </div>
-            </Link>
-          ))
+                <div className="rounded-lg p-6 hover:shadow-lg transition aspect-square flex items-center justify-center bg-white w-[150px]">
+                  {logoUrl ? (
+                    <Image
+                      alt={brand.name} title={brand.name}
+                      src={logoUrl}
+                      width={140}
+                      height={140}
+                      quality={98}
+                      className="object-contain"
+                    />
+                  ) : (
+                    <div className="w-20 h-20 flex items-center justify-center bg-gray-100 rounded text-gray-500 text-xs">
+                      {brand.name}
+                    </div>
+                  )}
+                </div>
+              </Link>
+            );
+          })
         ) : (
           <p className="col-span-full text-center">No brands found.</p>
         )}

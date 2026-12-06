@@ -10,9 +10,8 @@ import Link from "next/link";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Checkbox } from "@/components/ui/checkbox";
-import { loginUser, registerUser } from "@/actions/auth";
-import { redirect } from "next/navigation";
-// import { registerUser } from "@/actions/auth";
+import { signUpUser } from "@/actions/clerkAuth";
+import { useRouter } from "next/navigation";
 
 const schema = z
   .object({
@@ -44,6 +43,7 @@ type FormData = z.infer<typeof schema>;
 
 const RegisterForm = () => {
   const [error, setError] = useState("");
+  const router = useRouter();
   const {
     register,
     handleSubmit,
@@ -64,7 +64,7 @@ const RegisterForm = () => {
     });
 
     console.log("form data", data);
-    const result = await registerUser(formData);
+    const result = await signUpUser(formData);
 
     if (result?.error) {
       setError(result.error);
@@ -73,8 +73,9 @@ const RegisterForm = () => {
 
     if (result?.success) {
       alert("Account created successfully");
-      console.log("succeful registaration");
-      redirect("/");
+      console.log("successful registration");
+      router.push("/");
+      router.refresh();
     }
   };
   return (
@@ -125,14 +126,15 @@ const RegisterForm = () => {
                 <FormInput
                   label="Password"
                   name="password"
+                  type="password"
                   register={register}
-                  // type="password"
-                  // isMust
+                  isMust
                   className="w-full lg:w-1/2"
                 />
                 <FormInput
                   label="Confirm Password"
                   name="confirmPassword"
+                  type="password"
                   register={register}
                   isMust
                   className="w-full lg:w-1/2"
@@ -189,9 +191,7 @@ const RegisterForm = () => {
             </div>
             <div className="text-[13px] space-y-5 mt-8">
               <div>
-                <p>
-                  I agree to receive marketing emails from Saisa Motors Limited
-                </p>
+                <p>I agree to receive marketing emails from Peach Cars</p>
                 <RadioGroup
                   onValueChange={(value) => {
                     if (value === "agree") {
@@ -235,7 +235,7 @@ const RegisterForm = () => {
                   htmlFor="terms"
                   className="text-[12px] font-bold leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
                 >
-                  I have read and agree to MotorHub'{" "}
+                  I have read and agree to Peach auto'{" "}
                   <span className="text-primary">
                     Privacy Policy & Terms Of Use.
                   </span>
@@ -248,10 +248,16 @@ const RegisterForm = () => {
                 text="register"
                 className={cn(
                   "px-9 py-2 hover:bg-black",
-                  isSubmitting && "border-4 border-red-300"
+                  isSubmitting && "border-4 border-red-300",
                 )}
                 type="submit"
               />
+            </div>
+            <div className="text-center text-[14px]">
+              Already have an account?{" "}
+              <Link href="/login" className="text-primary font-semibold">
+                Sign In
+              </Link>
             </div>
             {/* // errors */}
             {error && (

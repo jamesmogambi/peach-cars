@@ -8,8 +8,29 @@ interface Prop {
 }
 
 export const metadata: Metadata = {
-  title: "Contact Us ",
-  //   description: "Dealers in New and Clean second hand motor vehicles",
+  title: "Contact Us | Peach Cars",
+  description:
+    "Get in touch with Peach Cars — call, email, or visit us. Contact our team for car inquiries, financing, and trade-in valuations.",
+  keywords: ["contact Peach Cars", "Peach Cars phone", "Peach Cars email", "car dealer contact Kenya"],
+  alternates: { canonical: "/contact-us" },
+  robots: { index: true, follow: true },
+  authors: [{ name: "Peach Cars" }],
+  creator: "Peach Cars",
+  publisher: "Peach Cars",
+  openGraph: {
+    title: "Contact Us | Peach Cars",
+    description:
+      "Get in touch with Peach Cars — call, email, or visit us. Contact our team for car inquiries, financing, and trade-in valuations.",
+    url: "/contact-us",
+    siteName: "Peach Cars",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Contact Us | Peach Cars",
+    description:
+      "Get in touch with Peach Cars — call, email, or visit us. Contact our team for car inquiries, financing, and trade-in valuations.",
+  },
 };
 const layout = ({ children }: Prop) => {
   return (

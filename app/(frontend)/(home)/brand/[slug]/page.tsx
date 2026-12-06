@@ -1,6 +1,6 @@
 import React, { Suspense } from "react";
 import BrandCars from "../BrandCars";
-import { getCars } from "@/actions/car";
+import { getCarsByBrand } from "@/actions/cars";
 import { Metadata, ResolvingMetadata } from "next";
 
 type Props = {
@@ -18,15 +18,17 @@ export async function generateMetadata(
   parent: ResolvingMetadata
 ): Promise<Metadata> {
   const brandName = (await params).slug;
+  // Convert slug to readable name
+  const readableName = brandName.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
   return {
-    title: `${brandName}  Dealers in Eldoret`, // Dynamic Title
-    description: `Browse the best ${brandName} cars available today.`,
+    title: `${readableName} Cars for Sale in Kenya | Peach Cars`,
+    description: `Browse ${readableName} cars available at Peach Cars Kenya. Quality pre-owned ${readableName} vehicles.`,
   };
 }
 const page = async ({ params, searchParams }: any) => {
-  const brand = params?.slug;
-  const LIMIT = Number(searchParams.limit) || 20;
-  const cars = await getCars(brand, LIMIT);
+  const brandSlug = (await params)?.slug;
+  const LIMIT = Number((await searchParams).limit) || 20;
+  const cars = await getCarsByBrand(brandSlug, LIMIT);
   return (
     <div className="min-h-[60vh]">
       <BrandCars cars={cars} />
